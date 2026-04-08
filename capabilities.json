@@ -1,0 +1,48 @@
+{
+  "dataRoles": [
+    {
+      "displayName": "Dataset",
+      "name": "dataset",
+      "kind": "GroupingOrMeasure",
+      "description": "Columns to should be part of the table."
+    }
+  ],
+  "dataViewMappings": [
+    {
+      "table": {
+        "rows": {
+          "select": [
+            {
+              "for": { "in": "dataset" }
+            }
+          ],
+          "dataReductionAlgorithm": { "top": { "count": 30000 } }
+        }
+      }
+    }
+  ],
+  "objects": {
+    "general": {
+      "displayName": "General",
+      "properties": {
+        "js": { "type": { "text": true } },
+        "css": { "type": { "text": true } }
+      }
+    },
+    "button": {
+      "displayName": "Button",
+      "properties": {
+        "buttonText": { "type": { "text": true } },
+        "fileName": { "type": { "text": true } },
+        "cssStyle": { "type": { "text": true } },
+        "disableWhenEmpty": { "type": { "bool": true } }
+      }
+    }
+  },
+  "sorting": { "default": {}, "custom": {} },
+  "advancedEditModeSupport": 2,
+  "suppressDefaultTitle": true,
+  "privileges": [
+    { "name": "ExportContent", "essential": true }
+  ]
+}
