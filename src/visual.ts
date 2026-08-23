@@ -17,7 +17,7 @@ export class Visual implements powerbi.extensibility.visual.IVisual {
   }
 
   private resetHtml() {
-    this.target.innerHTML = "";
+    this.target.replaceChildren();
   }
 
   public update(options: powerbi.extensibility.visual.VisualUpdateOptions) {
@@ -28,7 +28,7 @@ export class Visual implements powerbi.extensibility.visual.IVisual {
     this.formattingSettings =
       this.formattingSettingsService.populateFormattingSettingsModel(
         VisualFormattingSettingsModel,
-        options.dataViews
+        dataView
       );
 
     const btn = document.createElement("button");

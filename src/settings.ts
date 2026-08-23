@@ -1,6 +1,9 @@
 import { formattingSettings } from "powerbi-visuals-utils-formattingmodel";
 
-export class ButtonSettings extends formattingSettings.Card {
+import FormattingSettingsCard = formattingSettings.SimpleCard;
+import FormattingSettingsSlice = formattingSettings.Slice;
+
+export class ButtonSettings extends FormattingSettingsCard {
   buttonText = new formattingSettings.TextInput({
     name: "buttonText",
     displayName: "Button text",
@@ -30,7 +33,12 @@ export class ButtonSettings extends formattingSettings.Card {
 
   name: string = "button";
   displayName: string = "Button";
-  slices = [this.fileName, this.buttonText, this.cssStyle, this.disableWhenEmpty];
+  slices: FormattingSettingsSlice[] = [
+    this.fileName,
+    this.buttonText,
+    this.cssStyle,
+    this.disableWhenEmpty,
+  ];
 }
 
 export class VisualFormattingSettingsModel extends formattingSettings.Model {

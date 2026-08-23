@@ -7,16 +7,20 @@
     "version": "1.0.0.0",
     "description": "Download button",
     "supportUrl": "https://powerbi.com",
-    "gitHubUrl": ""
+    "gitHubUrl": "https://github.com/Xpedited-Consulting/PBI-download-button"
   },
   "author": {
     "name": "Martijn Lentink",
     "email": "pbi-downloadbutton@xpedited.nl"
   },
-  "apiVersion": "5.1.0",
+  "apiVersion": "5.11.0",
   "style": "style/visual.less",
-  "stringResources": {},
+  "capabilities": "capabilities.json",
+  "dependencies": null,
+  "externalJS": null,
+  "stringResources": [],
   "assets": {
     "icon": "assets/icon.png"
-  }
+  },
+  "version": "1.0.0.0"
 }
