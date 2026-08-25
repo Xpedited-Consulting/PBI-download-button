@@ -8,11 +8,22 @@ export class Visual implements powerbi.extensibility.visual.IVisual {
   private formattingSettings: VisualFormattingSettingsModel;
   private formattingSettingsService: FormattingSettingsService;
   private host: powerbi.extensibility.visual.IVisualHost;
+  private selectionManager: powerbi.extensibility.ISelectionManager;
 
   constructor(options: powerbi.extensibility.visual.VisualConstructorOptions) {
     this.host = options.host;
     this.target = options.element;
     this.formattingSettingsService = new FormattingSettingsService();
+    this.selectionManager = this.host.createSelectionManager();
+    this.target.classList.add("download-button-visual");
+    this.target.addEventListener("contextmenu", (event: MouseEvent) => {
+      event.preventDefault();
+      event.stopPropagation();
+      void this.selectionManager.showContextMenu(null, {
+        x: event.clientX,
+        y: event.clientY,
+      });
+    });
     this.resetHtml();
   }
 
@@ -32,9 +43,16 @@ export class Visual implements powerbi.extensibility.visual.IVisual {
       );
 
     const btn = document.createElement("button");
-    btn.textContent =
+    btn.className = "download-button";
+    const buttonText =
       this.formattingSettings.tableSettings.buttonText.value ||
       this.formattingSettings.tableSettings.buttonText.placeholder;
+
+    btn.textContent = buttonText;
+    btn.setAttribute(
+      "aria-label",
+      `${buttonText}. Export the current filtered data to CSV.`
+    );
 
     btn.setAttribute(
       "style",

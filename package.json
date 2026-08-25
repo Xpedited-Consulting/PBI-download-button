@@ -1,48 +1,48 @@
 {
-  "name": "downloadbutton",
-  "description": "Power BI custom visual for exporting table data to CSV",
-  "version": "1.0.0.0",
-  "author": {
-    "name": "Martijn Lentink",
-    "email": "pbi-downloadbutton@xpedited.nl"
-  },
-  "license": "MIT",
-  "scripts": {
-    "pbiviz": "pbiviz",
-    "start": "pbiviz start",
-    "package": "pbiviz package",
-    "lint": "npx eslint ."
-  },
-  "resources": [
-    {
-      "resourceId": "rId0",
-      "sourceType": 5,
-      "file": "resources/downloadbuttonFA26E5669EC54966B77CDF2A86CCFD32.pbiviz.json"
-    }
-  ],
-  "visual": {
-    "guid": "downloadbuttonFA26E5669EC54966B77CDF2A86CCFD32",
     "name": "downloadbutton",
-    "displayName": "Download button",
-    "version": "1.0.0.0",
-    "description": "Download button",
-    "supportUrl": "https://powerbi.com",
-    "gitHubUrl": "https://github.com/Xpedited-Consulting/PBI-download-button",
-    "visualClassName": "Visual"
-  },
-  "metadata": {
-    "pbivizjson": {
-      "resourceId": "rId0"
+    "description": "Power BI custom visual for exporting table data to CSV",
+    "version": "1.0.0.3",
+    "author": {
+        "name": "Martijn Lentink",
+        "email": "pbi-downloadbutton@xpedited.nl"
+    },
+    "license": "Apache-2.0",
+    "scripts": {
+        "pbiviz": "pbiviz",
+        "start": "pbiviz start",
+        "package": "pbiviz package",
+        "lint": "npx eslint ."
+    },
+    "resources": [
+        {
+            "resourceId": "rId0",
+            "sourceType": 5,
+            "file": "resources/downloadbuttonFA26E5669EC54966B77CDF2A86CCFD32.pbiviz.json"
+        }
+    ],
+    "visual": {
+        "guid": "downloadbuttonFA26E5669EC54966B77CDF2A86CCFD32",
+        "name": "downloadbutton",
+        "displayName": "Download button",
+        "version": "1.0.0.3",
+        "description": "Download button",
+        "supportUrl": "https://powerbi.com",
+        "gitHubUrl": "https://github.com/Xpedited-Consulting/PBI-download-button",
+        "visualClassName": "Visual"
+    },
+    "metadata": {
+        "pbivizjson": {
+            "resourceId": "rId0"
+        }
+    },
+    "dependencies": {
+        "powerbi-visuals-api": "5.11.0",
+        "powerbi-visuals-utils-formattingmodel": "6.0.4"
+    },
+    "devDependencies": {
+        "@typescript-eslint/eslint-plugin": "^8.8.0",
+        "eslint": "^9.11.1",
+        "eslint-plugin-powerbi-visuals": "^1.0.0",
+        "typescript": "5.5.4"
     }
-  },
-  "dependencies": {
-    "powerbi-visuals-api": "5.11.0",
-    "powerbi-visuals-utils-formattingmodel": "6.0.4"
-  },
-  "devDependencies": {
-    "@typescript-eslint/eslint-plugin": "^8.8.0",
-    "eslint": "^9.11.1",
-    "eslint-plugin-powerbi-visuals": "^1.0.0",
-    "typescript": "5.5.4"
-  }
 }
