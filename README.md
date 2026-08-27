@@ -1,9 +1,11 @@
 Download Button (Power BI Visual)
 =================================
+<p align="center">
+  <img src="./docs/panel-1.png" alt="Download Button visual on a report canvas" width="49%" />
+  <img src="./docs/panel-2.png" alt="Download Button visual format settings" width="49%" />
+</p>
 
 **Export filtered Power BI data to CSV with a visible, customizable download button.** Add fields to the visual like you would with any other Power BI visual, and the current filtered data is downloaded when the user clicks the button.
-
-* * * * *
 
 Support
 -------
@@ -43,7 +45,7 @@ Screenshots
 
 ### Embedded download flow
 
-![Power BI Embedded download flow](/flow-diagram.png)
+![Power BI Embedded download flow](./docs/flow-diagram.png)
 
 The custom visual can download files directly in Power BI Desktop and the Power BI service. In an embedded report, the host page can listen for a click on the visual, request its filtered CSV data, and start the browser download.
 
@@ -240,22 +242,35 @@ Project Structure
 PBI-download-button/
 ├── assets/
 │   ├── appsource-icon.png              # AppSource listing icon
+│   ├── icon-old.png                    # Previous visual icon
 │   └── icon.png                        # Visual icon in the Visualizations pane
 ├── docs/
-│   ├── example-embedded-script.js
+│   ├── example-embedded-script.js      # Power BI Embedded host-page example
+│   ├── Example.pbix                    # Sample Power BI report
 │   ├── Export Data animation - Dutch.svg
-│   └── Export Data animation - English.svg
+│   ├── Export Data animation - English.svg
+│   ├── flow-diagram.png                # Power BI Embedded integration diagram
+│   ├── panel-1.png                     # Visual overview panel
+│   ├── panel-2.png                     # Format settings panel
+│   ├── Screenshot-1 2.0.png            # Supporting screenshot
+│   └── Screenshot-2 2.0.png            # Supporting screenshot
 ├── src/
 │   ├── settings.ts                     # Format pane settings
+│   ├── style/visual.less               # Legacy stylesheet location
 │   └── visual.ts                       # CSV generation and button behaviour
 ├── style/
-│   └── visual.less                     # Default visual stylesheet
+│   └── visual.less                     # Active visual stylesheet
 ├── capabilities.json                   # Data role, row limit, properties, and privileges
-├── flow-diagram.png                    # Power BI Embedded integration diagram
+├── CHANGELOG.md                        # Release history
+├── eslint.config.mjs                   # ESLint configuration
 ├── pbiviz.json                         # Visual metadata
 ├── package.json                        # Dependencies and npm scripts
+├── package-lock.json                   # Locked dependency versions
+├── tsconfig.json                       # TypeScript configuration
 └── README.md
 ```
+
+The `dist/` and `.tmp/` directories are generated locally by the packaging and development commands and are excluded from version control.
 
 - **`pbiviz.json`**  
   Defines the visual name, GUID, version, API version, author, icon, and source paths.
@@ -270,7 +285,7 @@ PBI-download-button/
   Creates the button, applies its settings, converts the current table data to CSV, and invokes the Power BI download service.
 
 - **`style/visual.less`**  
-  Contains the default stylesheet imported by the visual.
+  Contains the active stylesheet imported by the visual. The stylesheet under `src/style/` is retained for compatibility with the earlier layout.
 
 - **`docs/example-embedded-script.js`**  
   Demonstrates how the host page of a Power BI Embedded report can respond to a click on the visual and initiate a CSV download.
