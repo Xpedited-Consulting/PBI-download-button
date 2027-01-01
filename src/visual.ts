@@ -3,6 +3,26 @@ import powerbi from "powerbi-visuals-api";
 import { FormattingSettingsService } from "powerbi-visuals-utils-formattingmodel";
 import { VisualFormattingSettingsModel } from "./settings";
 
+/**
+ * Serialises one cell as an RFC 4180 quoted field. String values that a
+ * spreadsheet could interpret as a formula (leading = + - @ tab or CR) are
+ * prefixed with a single quote so they are treated as text.
+ */
+export function escapeCsvCell(val: unknown): string {
+  let text: string;
+  if (val === null || val === undefined) {
+    text = "";
+  } else if (val instanceof Date) {
+    text = val.toISOString();
+  } else {
+    text = String(val);
+    if (typeof val === "string" && /^[=+\-@\t\r]/.test(text)) {
+      text = `'${text}`;
+    }
+  }
+  return `"${text.replace(/"/g, '""')}"`;
+}
+
 export class Visual implements powerbi.extensibility.visual.IVisual {
   private target: HTMLElement;
   private formattingSettings: VisualFormattingSettingsModel;
@@ -71,9 +91,7 @@ export class Visual implements powerbi.extensibility.visual.IVisual {
         dataView.table.columns.map((c) => c.displayName),
         ...dataView.table.rows,
       ]
-        .map((row) =>
-          row.map((val) => JSON.stringify(val === null ? "" : val)).join(",")
-        )
+        .map((row) => row.map((val) => escapeCsvCell(val)).join(","))
         .join("\r\n");
 
       const fileName =
