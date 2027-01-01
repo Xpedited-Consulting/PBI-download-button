@@ -13,7 +13,8 @@ export function escapeCsvCell(val: unknown): string {
   if (val === null || val === undefined) {
     text = "";
   } else if (val instanceof Date) {
-    text = val.toISOString();
+    // An invalid Date would make toISOString() throw and abort the export.
+    text = Number.isNaN(val.getTime()) ? "" : val.toISOString();
   } else {
     text = String(val);
     if (typeof val === "string" && /^[=+\-@\t\r]/.test(text)) {
@@ -110,8 +111,10 @@ export class Visual implements powerbi.extensibility.visual.IVisual {
   }
 
   public getFormattingModel() {
-    return this.formattingSettingsService.buildFormattingModel(
-      this.formattingSettings
-    );
+    return this.formattingSettings.tableSettings
+      ? this.formattingSettingsService.buildFormattingModel(
+          this.formattingSettings
+        )
+      : undefined;
   }
 }
