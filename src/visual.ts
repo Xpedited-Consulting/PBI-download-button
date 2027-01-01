@@ -111,10 +111,8 @@ export class Visual implements powerbi.extensibility.visual.IVisual {
   }
 
   public getFormattingModel() {
-    return this.formattingSettings.tableSettings
-      ? this.formattingSettingsService.buildFormattingModel(
-          this.formattingSettings
-        )
-      : undefined;
+    return this.formattingSettingsService.buildFormattingModel(
+      this.formattingSettings
+    );
   }
 }
